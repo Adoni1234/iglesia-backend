@@ -13,7 +13,6 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
-import { mkdirSync } from 'fs';
 import { randomUUID } from 'crypto';
 import { join } from 'path';
 import { PastorsService } from './pastors.service';
@@ -26,7 +25,6 @@ import { Role } from '../common/enums/role.enum';
 
 /** Carpeta donde se guardan las fotos; main.ts la sirve en /uploads. */
 const PHOTOS_DIR = join(process.cwd(), 'uploads', 'pastors');
-mkdirSync(PHOTOS_DIR, { recursive: true });
 
 /** Tipos de imagen aceptados y la extensión con la que se guardan. */
 const IMAGE_EXTENSIONS: Record<string, string> = {
