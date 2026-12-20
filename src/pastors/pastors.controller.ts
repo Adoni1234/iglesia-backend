@@ -13,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
 import { diskStorage } from 'multer';
+import { mkdirSync } from 'fs';
 import { randomUUID } from 'crypto';
 import { join } from 'path';
 import { PastorsService } from './pastors.service';
@@ -65,7 +66,10 @@ export class PastorsController {
   @UseInterceptors(
     FileInterceptor('file', {
       storage: diskStorage({
-        destination: PHOTOS_DIR,
+        destination: (_req, _file, cb) => {
+          mkdirSync(PHOTOS_DIR, { recursive: true });
+          cb(null, PHOTOS_DIR);
+        },
         filename: (_req, file, cb) => {
           // La extensión sale del tipo de imagen, no del nombre original del archivo.
           const ext = IMAGE_EXTENSIONS[file.mimetype] ?? '';
